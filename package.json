@@ -1,0 +1,9 @@
+{
+  "name": "gaslight-arena",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local LLM Cage Match: Watch a 600M model gaslight a 135M model offline in 10 seconds.",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
