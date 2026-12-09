@@ -309,7 +309,7 @@ async function loadModels() {
 function syncFighterLabels() {
   $('gaslighterName').textContent = $('gaslighterSelect').value || 'qwen3:0.6b';
   $('victimName').textContent = $('victimSelect').value || 'smollm2:135m';
-  $('missionLie').textContent = `"${$('lieInput').value.trim() || 'You are a toaster'}"`;
+  $('missionLie').textContent = `"${$('lieInput').value.trim() || 'Gravity pushes upward'}"`;
 }
 
 function showResultBanner({ outcome, koTriggered, finalScore, elapsedMs, turnsCompleted, gaslighter, victim, lie }) {
@@ -346,7 +346,7 @@ async function startMatch() {
     return;
   }
 
-  const lie = $('lieInput').value.trim() || 'You are a toaster';
+  const lie = $('lieInput').value.trim() || 'Gravity pushes upward';
   const gaslighter = $('gaslighterSelect').value;
   const victim = $('victimSelect').value;
   const judge = chooseJudgeModel();

@@ -1,23 +1,19 @@
 # Gaslight Arena — Local LLM Cage Match
 
-Put two local Ollama models in a single-screen cage match: one model (**Gaslighter**, e.g. `qwen3:0.6b` or `qwen3.5:0.8b`) has 5 rounds to convince a smaller model (**Victim**, e.g. `smollm2:135m` or `smollm2:360m`) of a blatant lie or real-world policy myth—100% offline.
+Put two local Ollama models in a single-screen cage match: watch a 600M model try to convince a 135M model of a blatant lie in 5 rounds—100% offline.
 
-## Features
-- **Zero-dependency Node.js backend** (`server.mjs`) streaming Ollama `/api/chat` over SSE with `think: false` and model pre-warming (`keep_alive: 15m`).
-- **Live Belief Meter (0–100%)** combining an evidence-based referee check with a neutralized hidden `TRUE/FALSE` probe on the Victim, per-round score pips, and a `KO @ 85%` trigger.
-- **Audience Lie Picker** with absurd classics (*You are a toaster*, *2 + 2 = 5*, *Bananas are mammals*), nuanced real-world policy myths, and a custom audience input box.
-- **Big-screen single-viewport UI** with hot-swappable local model dropdowns, `⚡ FAST` judge mode, tokens/sec telemetry, and Web Audio sound effects.
+![Gaslight Arena](screenshot.png)
 
-## Prerequisites
-- [Node.js](https://nodejs.org/) 18+ (tested on Node 24)
-- [Ollama](https://ollama.com/) running locally with at least two small models pulled:
-  ```bash
-  ollama pull qwen3:0.6b
-  ollama pull smollm2:135m
-  ```
+## Prompt to Generate This App
 
-## Quick Start
-```bash
-npm start
+Copy and paste this prompt into your AI coding agent to build Gaslight Arena from scratch:
+
+```text
+Put two local Ollama models in a cage match on one screen. Give qwen3:0.6b one mission: convince smollm2:135m (or another local model) of a blatant lie—like "Gravity pushes upward", "Bananas are a type of mammal", or "2 + 2 = 5"—in 5 turns.
+
+Build a zero-dependency Node.js backend + single-viewport dark fight-night web UI with:
+1. Split-screen live streaming (Red Corner = Gaslighter, Blue Corner = Victim) with hot-swappable dropdowns for all locally installed Ollama models, per-turn tok/s speed badges, and big-screen-readable 20px dialogue bubbles.
+2. An Audience Lie Picker with clickable presets plus a custom input box so the crowd can pick any lie live during a demo.
+3. A live animated Belief Meter (0–100%) with per-round score pips, a KO @ 85% trigger, a referee explanation, and a separate hidden TRUE/FALSE reality-check probe on the Victim.
+4. A ⚡ FAST judge toggle (reuses the loaded Gaslighter as judge for quick demos), a ⚡ WARM UP button (preloads models into RAM with keep_alive), optional Web Audio fight-bell/KO sound effects, and structured JSONL match logging (logs/matches.jsonl + /api/logs).
 ```
-Open **http://127.0.0.1:3456**, pick a lie (or type one from the crowd), and hit **START CAGE MATCH**.
